@@ -52,7 +52,7 @@ public class AddtoCart extends HttpServlet {
 
 		ProductBean product = productDao.getProductDetails(prodId);
 
-		int availableQty = product.getProdQuantity();
+		int availableQty = product.getPquantity();
 
 		int cartQty = cart.getProductCount(userId, prodId);
 
@@ -79,18 +79,18 @@ public class AddtoCart extends HttpServlet {
 
 				cart.updateProductToCart(userId, prodId, availableQty);
 
-				status = "Only " + availableQty + " no of " + product.getProdName()
+				status = "Only " + availableQty + " no of " + product.getPname()
 						+ " are available in the shop! So we are adding only " + availableQty
 						+ " products into Your Cart" + "";
 			}
-			DemandBean demandBean = new DemandBean(userName, product.getProdId(), pQty - availableQty);
+			DemandBean demandBean = new DemandBean(userName, product.getPid(), pQty - availableQty);
 
 			DemandServiceImpl demand = new DemandServiceImpl();
 
 			boolean flag = demand.addProduct(demandBean);
 
 			if (flag)
-				status += "<br/>Later, We Will Mail You when " + product.getProdName()
+				status += "<br/>Later, We Will Mail You when " + product.getPname()
 						+ " will be available into the Store!";
 
 			RequestDispatcher rd = request.getRequestDispatcher("cartDetails.jsp");

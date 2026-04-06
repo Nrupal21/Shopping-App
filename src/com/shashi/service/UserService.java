@@ -19,9 +19,22 @@ public interface UserService {
 	public String isValidCredential(String emailId, String password);
 
 	public UserBean getUserDetails(String emailId, String password);
+	
+	/**
+	 * Gets user details by email without requiring password
+	 * @param emailId Email ID of the user
+	 * @return UserBean with user details or null if not found
+	 */
+	public UserBean getUserDetailsByEmail(String emailId);
 
 	public String getFName(String emailId);
 
 	public String getUserAddr(String userId);
-
+	
+	/**
+	 * Gets the user type for the given email
+	 * @param email User's email
+	 * @return User type (admin/user) or empty string if not found
+	 */
+	public String getUserType(String email);
 }

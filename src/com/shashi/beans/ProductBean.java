@@ -2,6 +2,7 @@ package com.shashi.beans;
 
 import java.io.InputStream;
 import java.io.Serializable;
+import java.math.BigDecimal;
 
 @SuppressWarnings("serial")
 public class ProductBean implements Serializable {
@@ -9,80 +10,96 @@ public class ProductBean implements Serializable {
 	public ProductBean() {
 	}
 
-	private String prodId;
-	private String prodName;
-	private String prodType;
-	private String prodInfo;
-	private double prodPrice;
-	private int prodQuantity;
-	private InputStream prodImage;
+	private String pid;  // Changed from prodId to match database column
+	private String pname;  // Changed from prodName
+	private String ptype;  // Changed from prodType
+	private String pinfo;  // Changed from prodInfo
+	private BigDecimal pprice;  // Changed from prodPrice and type to BigDecimal
+	private int pquantity;  // Changed from prodQuantity
+	private InputStream pimage;  // Changed from prodImage
 
-	public ProductBean(String prodId, String prodName, String prodType, String prodInfo, double prodPrice,
-			int prodQuantity, InputStream prodImage) {
+	public ProductBean(String pid, String pname, String ptype, String pinfo, BigDecimal pprice,
+			int pquantity, InputStream pimage) {
 		super();
-		this.prodId = prodId;
-		this.prodName = prodName;
-		this.prodType = prodType;
-		this.prodInfo = prodInfo;
-		this.prodPrice = prodPrice;
-		this.prodQuantity = prodQuantity;
-		this.prodImage = prodImage;
+		this.pid = pid;
+		this.pname = pname;
+		this.ptype = ptype;
+		this.pinfo = pinfo;
+		this.pprice = pprice;
+		this.pquantity = pquantity;
+		this.pimage = pimage;
 	}
 
-	public String getProdId() {
-		return prodId;
+	// For backward compatibility
+	public ProductBean(String pid, String pname, String ptype, String pinfo, double pprice,
+			int pquantity, InputStream pimage) {
+		this(pid, pname, ptype, pinfo, BigDecimal.valueOf(pprice), pquantity, pimage);
 	}
 
-	public void setProdId(String prodId) {
-		this.prodId = prodId;
+	public String getPid() {
+		return pid;
 	}
 
-	public String getProdName() {
-		return prodName;
+	public void setPid(String pid) {
+		this.pid = pid;
 	}
 
-	public void setProdName(String prodName) {
-		this.prodName = prodName;
+	public String getPname() {
+		return pname;
 	}
 
-	public String getProdType() {
-		return prodType;
+	public void setPname(String pname) {
+		this.pname = pname;
 	}
 
-	public void setProdType(String prodType) {
-		this.prodType = prodType;
+	public String getPtype() {
+		return ptype;
 	}
 
-	public String getProdInfo() {
-		return prodInfo;
+	public void setPtype(String ptype) {
+		this.ptype = ptype;
 	}
 
-	public void setProdInfo(String prodInfo) {
-		this.prodInfo = prodInfo;
+	public String getPinfo() {
+		return pinfo;
 	}
 
+	public void setPinfo(String pinfo) {
+		this.pinfo = pinfo;
+	}
+
+	public BigDecimal getPprice() {
+		return pprice;
+	}
+
+	public void setPprice(BigDecimal pprice) {
+		this.pprice = pprice;
+	}
+
+	// For backward compatibility
 	public double getProdPrice() {
-		return prodPrice;
+		return pprice != null ? pprice.doubleValue() : 0.0;
 	}
 
-	public void setProdPrice(double prodPrice) {
-		this.prodPrice = prodPrice;
+	public int getPquantity() {
+		return pquantity;
 	}
 
-	public int getProdQuantity() {
-		return prodQuantity;
+	public void setPquantity(int pquantity) {
+		this.pquantity = pquantity;
 	}
 
-	public void setProdQuantity(int prodQuantity) {
-		this.prodQuantity = prodQuantity;
+	public InputStream getPimage() {
+		return pimage;
 	}
 
+	public void setPimage(InputStream pimage) {
+		this.pimage = pimage;
+	}
+
+	// For backward compatibility
 	public InputStream getProdImage() {
-		return prodImage;
-	}
-
-	public void setProdImage(InputStream prodImage) {
-		this.prodImage = prodImage;
+		return pimage;
 	}
 
 }

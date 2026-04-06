@@ -5,44 +5,59 @@ import java.io.Serializable;
 @SuppressWarnings("serial")
 public class CartBean implements Serializable {
 
-	public CartBean() {
-	}
+    private String username;  // Primary key part 1, foreign key to user table
+    private String prodid;    // Primary key part 2, foreign key to product table
+    private int quantity;     // Quantity of the product in the cart
 
-	public String userId;
+    public CartBean() {
+    }
 
-	public String prodId;
+    public CartBean(String username, String prodid, int quantity) {
+        this.username = username;
+        this.prodid = prodid;
+        this.quantity = quantity;
+    }
 
-	public int quantity;
+    // Getters and Setters
+    public String getUsername() {
+        return username;
+    }
 
-	public String getUserId() {
-		return userId;
-	}
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
-	public void setUserId(String userId) {
-		this.userId = userId;
-	}
+    public String getProdid() {
+        return prodid;
+    }
 
-	public String getProdId() {
-		return prodId;
-	}
+    public void setProdid(String prodid) {
+        this.prodid = prodid;
+    }
 
-	public void setProdId(String prodId) {
-		this.prodId = prodId;
-	}
+    public int getQuantity() {
+        return quantity;
+    }
 
-	public int getQuantity() {
-		return quantity;
-	}
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+    
+    // For backward compatibility
+    public String getUserId() {
+        return username;
+    }
 
-	public void setQuantity(int quantity) {
-		this.quantity = quantity;
-	}
+    public void setUserId(String userId) {
+        this.username = userId;
+    }
+    
+    // For backward compatibility
+    public String getProdId() {
+        return prodid;
+    }
 
-	public CartBean(String userId, String prodId, int quantity) {
-		super();
-		this.userId = userId;
-		this.prodId = prodId;
-		this.quantity = quantity;
-	}
-
+    public void setProdId(String prodId) {
+        this.prodid = prodId;
+    }
 }

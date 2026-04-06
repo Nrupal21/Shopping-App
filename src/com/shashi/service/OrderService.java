@@ -23,4 +23,11 @@ public interface OrderService {
 	public List<OrderDetails> getAllOrderDetails(String userEmailId);
 
 	public String shipNow(String orderId, String prodId);
+	
+	/**
+	 * Counts the number of orders placed by a specific user
+	 * @param username The email ID of the user
+	 * @return The count of orders
+	 */
+	public int countOrdersByUser(String username);
 }

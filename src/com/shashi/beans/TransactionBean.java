@@ -1,6 +1,7 @@
 package com.shashi.beans;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 
@@ -9,106 +10,102 @@ import com.shashi.utility.IDUtil;
 @SuppressWarnings("serial")
 public class TransactionBean implements Serializable {
 
-	private String transactionId;
+    private String transid;       // Primary key
+    private String username;      // Foreign key to user table
+    private Timestamp time;       // Transaction timestamp
+    private BigDecimal amount;    // Transaction amount (using BigDecimal for precision)
 
-	private String userName;
 
-	private Timestamp transDateTime;
+    public TransactionBean() {
+        super();
+        this.transid = IDUtil.generateTransId();
+        this.time = new Timestamp(System.currentTimeMillis());
+    }
 
-	private double transAmount;
+    public TransactionBean(String username, BigDecimal amount) {
+        this();
+        this.username = username;
+        this.amount = amount;
+    }
 
-	public TransactionBean() {
-		super();
-		this.transactionId = IDUtil.generateTransId();
+    public TransactionBean(String transid, String username, BigDecimal amount) {
+        this();
+        this.transid = transid;
+        this.username = username;
+        this.amount = amount;
+    }
 
-		SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-DD hh:mm:ss");
+    public TransactionBean(String transid, String username, Timestamp time, BigDecimal amount) {
+        super();
+        this.transid = transid;
+        this.username = username;
+        this.time = time;
+        this.amount = amount;
+    }
 
-		Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+    // Getters and Setters
+    public String getTransid() {
+        return transid;
+    }
 
-		sdf.format(timestamp);
+    public void setTransid(String transid) {
+        this.transid = transid;
+    }
 
-		this.transDateTime = timestamp;
-	}
+    public String getUsername() {
+        return username;
+    }
 
-	public TransactionBean(String userName, double transAmount) {
-		super();
-		this.userName = userName;
-		this.transAmount = transAmount;
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
-		this.transactionId = IDUtil.generateTransId();
+    public Timestamp getTime() {
+        return time;
+    }
 
-		SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-DD hh:mm:ss");
+    public void setTime(Timestamp time) {
+        this.time = time;
+    }
 
-		Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+    public BigDecimal getAmount() {
+        return amount;
+    }
 
-		sdf.format(timestamp);
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+    
+    // For backward compatibility
+    public String getTransactionId() {
+        return transid;
+    }
 
-		this.transDateTime = timestamp;
+    public void setTransactionId(String transactionId) {
+        this.transid = transactionId;
+    }
+    
+    public String getUserName() {
+        return username;
+    }
 
-	}
+    public void setUserName(String userName) {
+        this.username = userName;
+    }
+    
+    public Timestamp getTransDateTime() {
+        return time;
+    }
 
-	public TransactionBean(String transactionId, String userName, double transAmount) {
-		super();
-		this.transactionId = transactionId;
-		this.userName = userName;
-		this.transAmount = transAmount;
+    public void setTransDateTime(Timestamp transDateTime) {
+        this.time = transDateTime;
+    }
+    
+    public double getTransAmount() {
+        return amount != null ? amount.doubleValue() : 0.0;
+    }
 
-		SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-DD hh:mm:ss");
-
-		Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-
-		sdf.format(timestamp);
-
-		this.transDateTime = timestamp;
-	}
-
-	public TransactionBean(String userName, Timestamp transDateTime, double transAmount) {
-		super();
-		this.userName = userName;
-		this.transDateTime = transDateTime;
-		this.transactionId = IDUtil.generateTransId();
-		this.transAmount = transAmount;
-	}
-
-	public TransactionBean(String transactionId, String userName, Timestamp transDateTime, double transAmount) {
-		super();
-		this.transactionId = transactionId;
-		this.userName = userName;
-		this.transDateTime = transDateTime;
-		this.transAmount = transAmount;
-
-	}
-
-	public String getTransactionId() {
-		return transactionId;
-	}
-
-	public void setTransactionId(String transactionId) {
-		this.transactionId = transactionId;
-	}
-
-	public String getUserName() {
-		return userName;
-	}
-
-	public void setUserName(String userName) {
-		this.userName = userName;
-	}
-
-	public Timestamp getTransDateTime() {
-		return transDateTime;
-	}
-
-	public void setTransDateTime(Timestamp transDateTime) {
-		this.transDateTime = transDateTime;
-	}
-
-	public double getTransAmount() {
-		return transAmount;
-	}
-
-	public void setTransAmount(double transAmount) {
-		this.transAmount = transAmount;
-	}
-
+    public void setTransAmount(double transAmount) {
+        this.amount = BigDecimal.valueOf(transAmount);
+    }
 }

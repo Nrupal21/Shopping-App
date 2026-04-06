@@ -1,6 +1,7 @@
 package com.shashi.srv;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -54,12 +55,12 @@ public class UpdateProductSrv extends HttpServlet {
 		Integer prodQuantity = Integer.parseInt(request.getParameter("quantity"));
 
 		ProductBean product = new ProductBean();
-		product.setProdId(prodId);
-		product.setProdName(prodName);
-		product.setProdInfo(prodInfo);
-		product.setProdPrice(prodPrice);
-		product.setProdQuantity(prodQuantity);
-		product.setProdType(prodType);
+		product.setPid(prodId);
+		product.setPname(prodName);
+		product.setPinfo(prodInfo);
+		product.setPprice(BigDecimal.valueOf(prodPrice));
+		product.setPquantity(prodQuantity);
+		product.setPtype(prodType);
 
 		ProductServiceImpl dao = new ProductServiceImpl();
 

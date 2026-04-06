@@ -1,5 +1,6 @@
 package com.shashi.service.impl;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -19,6 +20,7 @@ public class OrderServiceImpl implements OrderService {
 
 	@Override
 	public String paymentSuccess(String userName, double paidAmount) {
+		BigDecimal paidAmountBD = BigDecimal.valueOf(paidAmount);
 		String status = "Order Placement Failed!";
 
 		List<CartBean> cartItems = new ArrayList<CartBean>();
@@ -27,7 +29,9 @@ public class OrderServiceImpl implements OrderService {
 		if (cartItems.size() == 0)
 			return status;
 
-		TransactionBean transaction = new TransactionBean(userName, paidAmount);
+		TransactionBean transaction = new TransactionBean();
+		transaction.setUsername(userName);
+		transaction.setTransAmount(paidAmountBD.doubleValue());
 		boolean ordered = false;
 
 		String transactionId = transaction.getTransactionId();
@@ -38,9 +42,18 @@ public class OrderServiceImpl implements OrderService {
 
 		for (CartBean item : cartItems) {
 
-			double amount = new ProductServiceImpl().getProductPrice(item.getProdId()) * item.getQuantity();
+			double price = new ProductServiceImpl().getProductPrice(item.getProdId());
+			BigDecimal priceBD = BigDecimal.valueOf(price);
+			BigDecimal quantity = new BigDecimal(item.getQuantity());
+			BigDecimal amount = priceBD.multiply(quantity);
 
-			OrderBean order = new OrderBean(transactionId, item.getProdId(), item.getQuantity(), amount);
+			OrderBean order = new OrderBean();
+			order.setOrderid(transactionId);
+			order.setUsername(userName);
+			order.setProdid(item.getProdId());
+			order.setQuantity(item.getQuantity());
+			order.setAmount(amount);
+			order.setShipped(0);
 
 			ordered = addOrder(order);
 			if (!ordered)
@@ -81,13 +94,14 @@ public class OrderServiceImpl implements OrderService {
 		PreparedStatement ps = null;
 
 		try {
-			ps = con.prepareStatement("insert into orders values(?,?,?,?,?)");
+			ps = con.prepareStatement("insert into orders values(?,?,?,?,?,?)");
 
-			ps.setString(1, order.getTransactionId());
-			ps.setString(2, order.getProductId());
-			ps.setInt(3, order.getQuantity());
-			ps.setDouble(4, order.getAmount());
-			ps.setInt(5, 0);
+			ps.setString(1, order.getOrderid());
+			ps.setString(2, order.getUsername());
+			ps.setString(3, order.getProdid());
+			ps.setInt(4, order.getQuantity());
+			ps.setBigDecimal(5, order.getAmount());
+			ps.setInt(6, order.getShipped());
 
 			int k = ps.executeUpdate();
 
@@ -114,9 +128,9 @@ public class OrderServiceImpl implements OrderService {
 			ps = con.prepareStatement("insert into transactions values(?,?,?,?)");
 
 			ps.setString(1, transaction.getTransactionId());
-			ps.setString(2, transaction.getUserName());
+			ps.setString(2, transaction.getUsername());
 			ps.setTimestamp(3, transaction.getTransDateTime());
-			ps.setDouble(4, transaction.getTransAmount());
+			ps.setBigDecimal(4, new BigDecimal(transaction.getTransAmount()));
 
 			int k = ps.executeUpdate();
 
@@ -180,8 +194,13 @@ public class OrderServiceImpl implements OrderService {
 
 			while (rs.next()) {
 
-				OrderBean order = new OrderBean(rs.getString("orderid"), rs.getString("prodid"), rs.getInt("quantity"),
-						rs.getDouble("amount"), rs.getInt("shipped"));
+				OrderBean order = new OrderBean();
+				order.setOrderid(rs.getString("orderid"));
+				order.setUsername(rs.getString("username"));
+				order.setProdid(rs.getString("prodid"));
+				order.setQuantity(rs.getInt("quantity"));
+				order.setAmount(rs.getBigDecimal("amount"));
+				order.setShipped(rs.getInt("shipped"));
 
 				orderList.add(order);
 
@@ -213,8 +232,13 @@ public class OrderServiceImpl implements OrderService {
 
 			while (rs.next()) {
 
-				OrderBean order = new OrderBean(rs.getString("t.transid"), rs.getString("t.prodid"),
-						rs.getInt("quantity"), rs.getDouble("t.amount"), rs.getInt("shipped"));
+				OrderBean order = new OrderBean();
+				order.setOrderid(rs.getString("orderid"));
+				order.setUsername(emailId);
+				order.setProdid(rs.getString("prodid"));
+				order.setQuantity(rs.getInt("quantity"));
+				order.setAmount(rs.getBigDecimal("amount"));
+				order.setShipped(rs.getInt("shipped"));
 
 				orderList.add(order);
 
@@ -251,7 +275,7 @@ public class OrderServiceImpl implements OrderService {
 				order.setProdImage(rs.getAsciiStream("image"));
 				order.setProdName(rs.getString("pname"));
 				order.setQty(rs.getString("qty"));
-				order.setAmount(rs.getString("amount"));
+				order.setAmount(rs.getBigDecimal("amount").toString());
 				order.setTime(rs.getTimestamp("time"));
 				order.setProductId(rs.getString("prodid"));
 				order.setShipped(rs.getInt("shipped"));
@@ -288,14 +312,45 @@ public class OrderServiceImpl implements OrderService {
 			}
 
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
+		} finally {
+			DBUtil.closeConnection(con);
+			DBUtil.closeConnection(ps);
 		}
-
-		DBUtil.closeConnection(con);
-		DBUtil.closeConnection(ps);
 
 		return status;
 	}
 
+	@Override
+	public int countOrdersByUser(String username) {
+		int count = 0;
+		Connection con = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+
+		try {
+			con = DBUtil.provideConnection();
+			// Count distinct order IDs for the given user
+			ps = con.prepareStatement(
+					"SELECT COUNT(DISTINCT t.transid) as order_count " +
+					"FROM transactions t " +
+					"WHERE t.username = ?");
+
+			ps.setString(1, username);
+			rs = ps.executeQuery();
+
+			if (rs.next()) {
+				count = rs.getInt("order_count");
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			DBUtil.closeConnection(con);
+			DBUtil.closeConnection(ps);
+			DBUtil.closeConnection(rs);
+		}
+
+		return count;
+	}
 }

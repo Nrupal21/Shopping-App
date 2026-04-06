@@ -8,22 +8,30 @@ public class UserBean implements Serializable {
 	public UserBean() {
 	}
 
-	public UserBean(String userName, Long mobileNo, String emailId, String address, int pinCode, String password) {
+	public UserBean(String name, long mobile, String email, String address, int pincode, String password) {
 		super();
-		this.name = userName;
-		this.mobile = mobileNo;
-		this.email = emailId;
+		this.name = name;
+		this.mobile = mobile;
+		this.email = email;
 		this.address = address;
-		this.pinCode = pinCode;
+		this.pincode = pincode;
 		this.password = password;
 	}
 
+	private String email;  // Primary key in the database
 	private String name;
-	private Long mobile;
-	private String email;
+	private long mobile;
 	private String address;
-	private int pinCode;
+	private int pincode;  // Changed from pinCode to match database column
 	private String password;
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
 
 	public String getName() {
 		return name;
@@ -33,20 +41,12 @@ public class UserBean implements Serializable {
 		this.name = name;
 	}
 
-	public Long getMobile() {
+	public long getMobile() {
 		return mobile;
 	}
 
-	public void setMobile(Long mobile) {
+	public void setMobile(long mobile) {
 		this.mobile = mobile;
-	}
-
-	public String getEmail() {
-		return email;
-	}
-
-	public void setEmail(String email) {
-		this.email = email;
 	}
 
 	public String getAddress() {
@@ -57,12 +57,12 @@ public class UserBean implements Serializable {
 		this.address = address;
 	}
 
-	public int getPinCode() {
-		return pinCode;
+	public int getPincode() {
+		return pincode;
 	}
 
-	public void setPinCode(int pinCode) {
-		this.pinCode = pinCode;
+	public void setPincode(int pincode) {
+		this.pincode = pincode;
 	}
 
 	public String getPassword() {
@@ -71,6 +71,15 @@ public class UserBean implements Serializable {
 
 	public void setPassword(String password) {
 		this.password = password;
+	}
+	
+	// For backward compatibility
+	public int getPinCode() {
+		return pincode;
+	}
+
+	public void setPinCode(int pincode) {
+		this.pincode = pincode;
 	}
 
 }

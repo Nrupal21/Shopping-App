@@ -1,5 +1,6 @@
 package com.shashi.service.impl;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -40,7 +41,7 @@ public class CartServiceImpl implements CartService {
 
 				ProductBean product = new ProductServiceImpl().getProductDetails(prodId);
 
-				int availableQty = product.getProdQuantity();
+				int availableQty = product.getPquantity();
 
 				prodQty += cartQuantity;
 				//
@@ -48,18 +49,18 @@ public class CartServiceImpl implements CartService {
 
 					status = updateProductToCart(userId, prodId, availableQty);
 
-					status = "Only " + availableQty + " no of " + product.getProdName()
+					status = "Only " + availableQty + " no of " + product.getPname()
 							+ " are available in the shop! So we are adding only " + availableQty
-							+ " no of that item into Your Cart" + "";
+							+ " no of that item into Your Cart";
 
-					DemandBean demandBean = new DemandBean(userId, product.getProdId(), prodQty - availableQty);
+					DemandBean demandBean = new DemandBean(userId, product.getPid(), prodQty - availableQty);
 
 					DemandServiceImpl demand = new DemandServiceImpl();
 
 					boolean flag = demand.addProduct(demandBean);
 
 					if (flag)
-						status += "<br/>Later, We Will Mail You when " + product.getProdName()
+						status += "<br/>Later, We Will Mail You when " + product.getPname()
 								+ " will be available into the Store!";
 
 				} else {
@@ -101,9 +102,9 @@ public class CartServiceImpl implements CartService {
 			while (rs.next()) {
 				CartBean cart = new CartBean();
 
-				cart.setUserId(rs.getString("username"));
-				cart.setProdId(rs.getString("prodid"));
-				cart.setQuantity(Integer.parseInt(rs.getString("quantity")));
+				cart.setUsername(rs.getString("username"));
+				cart.setProdid(rs.getString("prodid"));
+				cart.setQuantity(rs.getInt("quantity"));
 
 				items.add(cart);
 
